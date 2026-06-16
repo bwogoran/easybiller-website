@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyBill — Centralized Utility & Property Management for Kenya</title>
+  <meta name="description"
+    content="EasyBill helps Kenyan landlords, borehole owners, and Airbnb hosts manage rent, water billing, and bookings in one place. Start your free 30-day trial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --color-primary: #0B1426;
+      --color-accent: #2563EB;
+      --color-accent-dark: #1D4ED8;
+      --color-accent-light: #DBEAFE;
+      --color-cyan: #06B6D4;
+      --color-bg: #FFFFFF;
+      --color-bg-off: #F8FAFC;
+      --color-text: #1A1A1A;
+      --color-text-secondary: #4B5563;
+      --color-border: #E5E7EB;
+      --color-dark-bg: #0B1426;
+      --color-dark-text: #F1F5F9;
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --container: 1200px;
+      --nav-height: 72px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none
+    }
+
+    ul {
+      list-style: none
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-heading);
+      line-height: 1.15;
+      color: var(--color-text)
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 12px 24px;
+      z-index: 10000;
+      border-radius: 0 0 8px 8px;
+      font-weight: 600;
+      transition: top .2s
+    }
+
+    .skip-link:focus {
+      top: 0
+    }
+
+    /* Focus */
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all .2s ease;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      gap: 8px;
+      white-space: nowrap
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: #fff
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-dark);
+      transform: translateY(-1px)
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text);
+      border: 2px solid var(--color-border)
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent)
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--color-primary)
+    }
+
+    .btn-white:hover {
+      background: var(--color-accent-light)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: all .3s ease
+    }
+
+    .nav.scrolled {
+      background: rgba(255, 255, 255, .97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+      padding: 10px 0
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .3s
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      display: block
+    }
+
+    .nav.scrolled .nav-logo {
+      color: var(--color-primary)
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px
+    }
+
+    .nav-links a {
+      font-size: .9375rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .8);
+      transition: color .2s
+    }
+
+    .nav.scrolled .nav-links a {
+      color: var(--color-text-secondary)
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent)
+    }
+
+    .nav-cta {
+      flex-shrink: 0
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px;
+      min-width: 48px;
+      min-height: 48px;
+      justify-content: center;
+      align-items: center
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      transition: all .3s
+    }
+
+    .nav.scrolled .hamburger span {
+      background: var(--color-text)
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--color-bg);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .mobile-menu a {
+      font-size: 1.25rem;
+      font-weight: 600;
+      min-height: 48px;
+      display: flex;
+      align-items: center
+    }
+
+    .mobile-menu .btn {
+      width: 80%;
+      max-width: 320px;
+      justify-content: center
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links,
+      .nav-cta {
+        display: none
+      }
+
+      .hamburger {
+        display: flex
+      }
+
+      .mobile-menu {
+        display: flex
+      }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-height) + 40px);
+      padding-bottom: 60px;
+      background: var(--color-dark-bg);
+      color: #fff
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center
+    }
+
+    .hero-content {
+      max-width: 560px
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+      color: #fff
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #93C5FD;
+      margin-bottom: 32px;
+      max-width: 440px
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .hero-ctas .btn-secondary {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .3)
+    }
+
+    .hero-ctas .btn-secondary:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .hero-visual {
+      position: relative
+    }
+
+    .hero-visual img {
+      border-radius: 16px;
+      box-shadow: 0 24px 48px rgba(11, 20, 38, .12), 0 4px 12px rgba(11, 20, 38, .06)
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: .875rem;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, .3)
+    }
+
+    @media(max-width:968px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center
+      }
+
+      .hero-content {
+        max-width: 100%;
+        margin: 0 auto
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto
+      }
+
+      .hero-ctas {
+        justify-content: center
+      }
+
+      .hero-visual {
+        order: -1;
+        max-width: 480px;
+        margin: 0 auto
+      }
+    }
+
+    @media(max-width:480px) {
+      .hero-ctas {
+        flex-direction: column
+      }
+
+      .hero-ctas .btn {
+        width: 100%
+      }
+    }
+
+    /* ===== SOCIAL PROOF ===== */
+    .social-proof {
+      padding: 48px 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg-off)
+    }
+
+    .social-proof-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap
+    }
+
+    .social-proof p {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      white-space: nowrap
+    }
+
+    .stars {
+      display: flex;
+      gap: 2px;
+      color: #F59E0B;
+      font-size: 1.25rem
+    }
+
+    .review-count {
+      font-size: .875rem;
+      color: var(--color-text-secondary);
+      margin-left: 8px
+    }
+
+    .proof-logos {
+      display: flex;
+      gap: 32px;
+      align-items: center
+    }
+
+    .proof-logos span {
+      padding: 8px 20px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-size: .8125rem;
+      color: var(--color-text-secondary);
+      font-weight: 500
+    }
+
+    /* ===== PROBLEM SECTION ===== */
+    .problems {
+      padding: 100px 0;
+      background: var(--color-dark-bg);
+      color: var(--color-dark-text)
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -.01em
+    }
+
+    .problems .section-header h2 {
+      color: #fff
+    }
+
+    .section-header p {
+      font-size: 1.125rem;
+      color: var(--color-text-secondary);
+      max-width: 520px;
+      margin: 0 auto
+    }
+
+    .problems .section-header p {
+      color: #94A3B8
+    }
+
+    .pain-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px
+    }
+
+    .pain-card {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform .2s
+    }
+
+    .pain-card:hover {
+      transform: translateY(-4px)
+    }
+
+    .pain-card .icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(37, 99, 235, .15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem
+    }
+
+    .pain-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px
+    }
+
+    .pain-card p {
+      font-size: .9375rem;
+      color: #94A3B8;
+      line-height: 1.5
+    }
+
+    @media(max-width:768px) {
+      .pain-cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto
+      }
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      padding: 100px 0;
+      background: var(--color-bg)
+    }
+
+    .features .section-header h2 {
+      color: var(--color-text)
+    }
+
+    .features .section-header p {
+      color: var(--color-text-secondary)
+    }
+
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px
+    }
+
+    .feature-card {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: all .2s
+    }
+
+    .feature-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, .08)
+    }
+
+    .feature-card .icon {
+      width: 48px;
+      height: 48px;
+      background: var(--color-accent-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.25rem
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px
+    }
+
+    .feature-card ul {
+      margin-bottom: 20px
+    }
+
+    .feature-card li {
+      padding: 6px 0;
+      font-size: .9375rem;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px
+    }
+
+    .feature-card li::before {
+      content: "✓";
+      color: var(--color-accent);
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .feature-card .learn-more {
+      color: var(--color-accent);
+      font-weight: 600;
+      font-size: .9375rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .feature-card .learn-more:hover {
+      gap: 8px
+    }
+
+    .features-cta {
+      text-align: center;
+      margin-top: 56px
+    }
+
+    @media(max-width:768px) {
+      .feature-cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto
+      }
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-it-works {
+      padding: 100px 0;
+      background: var(--color-bg-off)
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      position: relative
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(16.66% + 24px);
+      right: calc(16.66% + 24px);
+      height: 2px;
+      background: var(--color-border)
+    }
+
+    .step {
+      text-align: center;
+      position: relative
+    }
+
+    .step-number {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1
+    }
+
+    .step h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .step p {
+      font-size: .9375rem;
+      color: var(--color-text-secondary);
+      max-width: 280px;
+      margin: 0 auto
+    }
+
+    @media(max-width:768px) {
+      .steps {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto
+      }
+
+      .steps::before {
+        display: none
+      }
+    }
+
+    /* ===== DEMO VIDEO ===== */
+    .demo {
+      padding: 100px 0;
+      background: var(--color-dark-bg);
+      color: #fff
+    }
+
+    .demo-player {
+      position: relative;
+      max-width: 800px;
+      margin: 40px auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 16/9;
+      background: #111827
+    }
+
+    .demo-player img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .6
+    }
+
+    .play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .play-btn span {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(37, 99, 235, .4);
+      transition: transform .2s
+    }
+
+    .demo-player:hover .play-btn span {
+      transform: scale(1.1)
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-left: 22px solid #fff;
+      margin-left: 4px
+    }
+
+    /* ===== PRICING ===== */
+    .pricing {
+      padding: 100px 0;
+      background: var(--color-bg)
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 48px
+    }
+
+    .toggle-label {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-text-secondary)
+    }
+
+    .toggle-label.active {
+      color: var(--color-text);
+      font-weight: 600
+    }
+
+    .toggle {
+      position: relative;
+      width: 56px;
+      height: 30px;
+      background: var(--color-border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    .toggle.active {
+      background: var(--color-accent)
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform .2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .15)
+    }
+
+    .toggle.active::after {
+      transform: translateX(26px)
+    }
+
+    .save-badge {
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: .8125rem;
+      font-weight: 600
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      align-items: start
+    }
+
+    .pricing-card {
+      border: 2px solid var(--color-border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      position: relative;
+      transition: all .2s;
+      background: var(--color-bg)
+    }
+
+    .pricing-card.popular {
+      border-color: var(--color-accent);
+      box-shadow: 0 12px 40px rgba(37, 99, 235, .12)
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-accent);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: .8125rem;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .pricing-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .pricing-card .subtitle {
+      font-size: .875rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 24px
+    }
+
+    .price {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 4px
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-text-secondary)
+    }
+
+    .pricing-card ul {
+      margin: 24px 0;
+      border-top: 1px solid var(--color-border);
+      padding-top: 24px
+    }
+
+    .pricing-card li {
+      padding: 8px 0;
+      font-size: .9375rem;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .pricing-card li::before {
+      content: "✓";
+      color: var(--color-accent);
+      font-weight: 700;
+      font-size: 1rem
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+      margin-top: 8px
+    }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      font-weight: 500
+    }
+
+    @media(max-width:768px) {
+      .pricing-cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto
+      }
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      padding: 100px 0;
+      background: var(--color-bg-off)
+    }
+
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px
+    }
+
+    .testimonial-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 32px 28px
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 2px;
+      color: #F59E0B;
+      font-size: 1.125rem;
+      margin-bottom: 16px
+    }
+
+    .testimonial-card blockquote {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--color-text);
+      margin-bottom: 24px;
+      font-style: normal
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: .875rem;
+      flex-shrink: 0
+    }
+
+    .author-info .name {
+      font-weight: 600;
+      font-size: .9375rem
+    }
+
+    .author-info .role {
+      font-size: .8125rem;
+      color: var(--color-text-secondary)
+    }
+
+    @media(max-width:768px) {
+      .testimonial-cards {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 16px;
+        -webkit-overflow-scrolling: touch
+      }
+
+      .testimonial-card {
+        min-width: 300px;
+        scroll-snap-align: start;
+        flex-shrink: 0
+      }
+    }
+
+    /* ===== FAQ ===== */
+    .faq {
+      padding: 100px 0;
+      background: var(--color-bg)
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--color-border)
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-align: left;
+      gap: 16px;
+      min-height: 48px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body)
+    }
+
+    .faq-question:hover {
+      color: var(--color-accent)
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: var(--color-text);
+      transition: transform .2s
+    }
+
+    .faq-icon::before {
+      width: 14px;
+      height: 2px
+    }
+
+    .faq-icon::after {
+      width: 2px;
+      height: 14px
+    }
+
+    .faq-item.active .faq-icon::after {
+      transform: rotate(90deg)
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease
+    }
+
+    .faq-answer p {
+      padding: 0 0 24px;
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      padding: 100px 0;
+      background: var(--color-dark-bg);
+      text-align: center
+    }
+
+    .final-cta h2 {
+      color: #fff;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 16px
+    }
+
+    .final-cta p {
+      color: #94A3B8;
+      font-size: 1.125rem;
+      max-width: 480px;
+      margin: 0 auto 40px
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 64px 0 32px;
+      background: #070D19;
+      color: #94A3B8
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .footer-brand p {
+      font-size: .9375rem;
+      margin-top: 12px;
+      line-height: 1.6;
+      max-width: 280px
+    }
+
+    .footer-links h4 {
+      color: #fff;
+      font-size: .875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 16px
+    }
+
+    .footer-links a {
+      display: block;
+      padding: 6px 0;
+      font-size: .9375rem;
+      transition: color .2s;
+      min-height: 48px;
+      display: flex;
+      align-items: center
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent)
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      margin-right: 8px;
+      transition: all .2s;
+      font-size: 1.125rem
+    }
+
+    .footer-social a:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent)
+    }
+
+    .whatsapp-footer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: .9375rem;
+      margin-top: 16px;
+      min-height: 48px;
+      transition: opacity .2s
+    }
+
+    .whatsapp-footer:hover {
+      opacity: .9
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      flex-wrap: wrap;
+      gap: 16px
+    }
+
+    .footer-bottom p {
+      font-size: .8125rem
+    }
+
+    .kenya-badge {
+      background: rgba(255, 255, 255, .05);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: .8125rem;
+      font-weight: 500
+    }
+
+    @media(max-width:768px) {
+      .footer-top {
+        grid-template-columns: 1fr
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center
+      }
+    }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, .3);
+      z-index: 900;
+      transition: transform .2s;
+      font-size: 1.75rem;
+      color: #fff
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1)
+    }
+
+    /* ===== EXIT POPUP ===== */
+    .exit-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s
+    }
+
+    .exit-popup.active {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .popup-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform .3s
+    }
+
+    .exit-popup.active .popup-card {
+      transform: translateY(0)
+    }
+
+    .popup-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 12px
+    }
+
+    .popup-card p {
+      color: var(--color-text-secondary);
+      margin-bottom: 28px;
+      font-size: 1rem
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--color-text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer
+    }
+
+    .popup-card {
+      position: relative
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip to content -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo" aria-label="EasyBill home">
+        <img src="logo.jpg" alt="EasyBill Logo" width="160" height="40">
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="#features" role="menuitem">Features</a>
+        <a href="#how-it-works" role="menuitem">How It Works</a>
+        <a href="#pricing" role="menuitem">Pricing</a>
+        <a href="#faq" role="menuitem">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-primary">Start free trial</a>
+      </div>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+    <div style="position:absolute;top:20px;left:24px">
+      <img src="logo.jpg" alt="EasyBill Logo" height="32">
+    </div>
+    <button class="hamburger" aria-label="Close menu" style="position:absolute;top:20px;right:20px">
+      <span style="transform:rotate(45deg) translate(2px,2px)"></span>
+      <span style="opacity:0"></span>
+      <span style="transform:rotate(-45deg) translate(2px,-2px)"></span>
+    </button>
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#" class="btn btn-primary">Start free trial</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1 id="hero-heading">Property management made simple.</h1>
+          <p>Your all-in-one platform to manage your properties and
+            collect payments.</p>
+          <div class="hero-ctas">
+            <a href="#" class="btn btn-primary">Start free trial — free for 30 days</a>
+            <a href="#demo" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <polygon points="5 3 19 12 5 21" />
+              </svg>
+              Watch 2-min demo
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="10658016.png"
+            alt="EasyBill dashboard showing outstanding arrears, collection status, meter readings, and quick action buttons for managing water billing"
+            width="600" height="420" loading="eager">
+          <div class="hero-badge">✓ M-Pesa integrated</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOCIAL PROOF BAR ===== -->
+    <section class="social-proof" aria-label="Social proof">
+      <div class="container social-proof-inner">
+        <p>Trusted by 200+ landlords across Kenya</p>
+        <div class="stars" aria-label="Rated 4.9 out of 5 stars">
+          <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span
+            aria-hidden="true">★</span><span aria-hidden="true">★</span>
+          <span class="review-count">4.9 (127 reviews)</span>
+        </div>
+        <div class="proof-logos" aria-label="Featured in">
+          <span>[Partner Logo 1]</span>
+          <span>[Partner Logo 2]</span>
+          <span>[Partner Logo 3]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM SECTION ===== -->
+    <section class="problems" aria-labelledby="problems-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="problems-heading">Still managing on WhatsApp and notebooks?</h2>
+          <p>You're losing money every month. Here's where it goes.</p>
+        </div>
+        <div class="pain-cards">
+          <div class="pain-card">
+            <div class="icon" aria-hidden="true">💸</div>
+            <h3>Chasing rent manually</h3>
+            <p>Late payments pile up. Tenants claim they paid. You can't prove otherwise. You lose KES 20K+ every
+              quarter.</p>
+          </div>
+          <div class="pain-card">
+            <div class="icon" aria-hidden="true">💧</div>
+            <h3>Water payments vanish</h3>
+            <p>Borehole clients dispute usage. Handwritten records get lost. Revenue leaks every single month.</p>
+          </div>
+          <div class="pain-card">
+            <div class="icon" aria-hidden="true">📋</div>
+            <h3>Bookings lost in spreadsheets</h3>
+            <p>Double-bookings. Missed check-ins. Guest complaints. Your Airbnb rating drops — and so does income.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="features-heading">Everything managed. Nothing missed.</h2>
+          <p>Three powerful modules. One simple platform.</p>
+        </div>
+        <div class="feature-cards">
+          <div class="feature-card">
+            <div class="icon" aria-hidden="true">🏠</div>
+            <h3>Rental Management</h3>
+            <ul>
+              <li>Collect rent via M-Pesa automatically</li>
+              <li>Track every tenant and unit in one place</li>
+              <li>Send statements and receipts instantly</li>
+            </ul>
+            <a href="#" class="learn-more">Learn more →</a>
+          </div>
+          <div class="feature-card">
+            <div class="icon" aria-hidden="true">💧</div>
+            <h3>Water & Utility Billing</h3>
+            <ul>
+              <li>Record meter readings in seconds</li>
+              <li>Auto-generate bills per consumption</li>
+              <li>Track arrears and collection rates</li>
+            </ul>
+            <a href="#" class="learn-more">Learn more →</a>
+          </div>
+          <div class="feature-card">
+            <div class="icon" aria-hidden="true">🏡</div>
+            <h3>Airbnb & Short-Stay</h3>
+            <ul>
+              <li>Manage bookings and availability</li>
+              <li>Track guest check-ins and maintenance</li>
+              <li>Monitor revenue per property</li>
+            </ul>
+            <a href="#" class="learn-more">Learn more →</a>
+          </div>
+        </div>
+        <div class="features-cta">
+          <a href="#" class="btn btn-primary">Start free trial — free for 30 days</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" id="how-it-works" aria-labelledby="hiw-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="hiw-heading">Up and running in 5 minutes.</h2>
+          <p>No training needed. No consultants. Just start.</p>
+        </div>
+        <div class="steps" role="list">
+          <div class="step" role="listitem">
+            <div class="step-number" aria-hidden="true">1</div>
+            <h3>Add your properties</h3>
+            <p>Enter your units, tenants, or borehole clients. Import from a spreadsheet or add manually.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-number" aria-hidden="true">2</div>
+            <h3>Track payments automatically</h3>
+            <p>M-Pesa payments are matched instantly. See who's paid and who owes you — in real time.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-number" aria-hidden="true">3</div>
+            <h3>Get reports instantly</h3>
+            <p>Generate statements, collection reports, and arrears summaries. Send them in one tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DEMO VIDEO ===== -->
+    <section class="demo" id="demo" aria-labelledby="demo-heading">
+      <div class="container" style="text-align:center">
+        <h2 id="demo-heading" style="color:#fff;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;margin-bottom:8px">
+          See it in 2 minutes</h2>
+        <p style="color:#94A3B8;font-size:1.125rem">No signup needed. Just watch.</p>
+        <div class="demo-player" role="button" tabindex="0" aria-label="Play demo video">
+          <img src="reports.JPG"
+            alt="EasyBill reports dashboard showing business context, collection rates, and operational metrics"
+            loading="lazy">
+          <div class="play-btn"><span><span class="play-icon"></span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="pricing-heading">Simple pricing. No surprises.</h2>
+          <p>Start free for 14 days. No credit card required.</p>
+        </div>
+        <div class="toggle-wrap">
+          <span class="toggle-label active" id="monthly-label">Monthly</span>
+          <button class="toggle" id="pricing-toggle" role="switch" aria-checked="false"
+            aria-label="Toggle annual pricing"></button>
+          <span class="toggle-label" id="annual-label">Annual</span>
+          <span class="save-badge">Save 20%</span>
+        </div>
+        <div class="pricing-cards">
+          <div class="pricing-card">
+            <h3>Borehole Starter</h3>
+            <p class="subtitle">For water utility operators</p>
+            <div class="price" data-monthly="2,000" data-annual="1,600">KES <span
+                class="price-amount">2,000</span><span>/mo</span></div>
+            <ul>
+              <li>Unlimited meter readings</li>
+              <li>Automated bill generation</li>
+              <li>M-Pesa payment tracking</li>
+              <li>Arrears monitoring</li>
+              <li>Basic reports</li>
+            </ul>
+            <a href="#" class="btn btn-secondary">Start free trial</a>
+          </div>
+          <div class="pricing-card popular">
+            <div class="popular-badge">Most popular</div>
+            <h3>Landlord Pro</h3>
+            <p class="subtitle">For rental property managers</p>
+            <div class="price" data-monthly="3,000" data-annual="2,400">KES <span
+                class="price-amount">3,000</span><span>/mo</span></div>
+            <ul>
+              <li>Unlimited tenants & units</li>
+              <li>Rent collection via M-Pesa</li>
+              <li>Automated statements & receipts</li>
+              <li>Maintenance tracking</li>
+              <li>Advanced reports & analytics</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Start free trial</a>
+          </div>
+          <div class="pricing-card">
+            <h3>All-in-One</h3>
+            <p class="subtitle">Rentals + Water + Airbnb</p>
+            <div class="price" data-monthly="6,000" data-annual="4,800">KES <span
+                class="price-amount">6,000</span><span>/mo</span></div>
+            <ul>
+              <li>All Landlord Pro features</li>
+              <li>Borehole & water billing</li>
+              <li>Airbnb & short-stay management</li>
+              <li>Multi-property dashboard</li>
+              <li>Priority support</li>
+            </ul>
+            <a href="#" class="btn btn-secondary">Start free trial</a>
+          </div>
+        </div>
+        <p class="pricing-note">14-day free trial on all plans. No credit card required.</p>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="testimonials-heading">Join 200+ property owners</h2>
+          <p>Real feedback from landlords using EasyBill daily.</p>
+        </div>
+        <div class="testimonial-cards">
+          <div class="testimonial-card">
+            <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+            <blockquote>"I used to spend three days every month chasing rent and writing receipts. Now EasyBill does it
+              in minutes. My tenants love the instant M-Pesa receipts."</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#2563EB">JN</div>
+              <div class="author-info">
+                <div class="name">Joseph Njunguna</div>
+                <div class="role">Landlord, Nairobi (45 Units)</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+            <blockquote>"The borehole billing module is a lifesaver. No more disputes about water consumption. Readings
+              are recorded on the spot and bills go out instantly."</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#0D9488">SM</div>
+              <div class="author-info">
+                <div class="name">Sarah Mutua</div>
+                <div class="role">Property Manager, Syokimau</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+            <blockquote>"Managing 3 Airbnbs was a headache with spreadsheets. EasyBill tracks my bookings and cleaning
+              schedules perfectly. It's the best investment for my business."</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#4F46E5">AK</div>
+              <div class="author-info">
+                <div class="name">Andrew Kamau</div>
+                <div class="role">Airbnb Host, Westlands</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p>Everything you need to know about getting started.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Is my data secure?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. We use banking-grade encryption and secure AWS servers to ensure your property and financial data
+                are protected at all times.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Does it integrate with M-Pesa?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely. EasyBill connects directly to your M-Pesa Till or Paybill to automatically match payments
+                to tenants and update their balance instantly.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can I manage multiple properties?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. You can manage as many properties as you need from a single dashboard, with separate reporting for
+                each one.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Is there a mobile app?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, EasyBill is available for both Android and iOS, allowing you to manage your properties while you
+                are on the move.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              What happens after the free trial?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>After your 14-day trial, you can choose a plan that fits your needs. All your data will be saved, so
+                you can continue right where you left off.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can I cancel anytime?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. There are no long-term contracts. You can cancel your subscription at any time directly from your
+                settings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINAL CTA SECTION ===== -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Start managing smarter today.</h2>
+        <p>Join landlords and property owners across Kenya who have replaced their notebooks.</p>
+        <a href="#" class="btn btn-primary" style="padding:16px 48px;font-size:1.125rem">Start your free 30-day
+          trial</a>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" style="margin-bottom:16px">
+              <img src="110c47c7-f6a5-40e4-8c2d-b3153d2edf96.png" alt="EasyBill Logo" width="160" height="40">
+            </a>
+            <p>Centralized utility and property management built for the Kenyan market.</p>
+            <a href="https://wa.me/254700000000" class="whatsapp-footer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.031 2c-5.517 0-9.993 4.471-9.993 9.986 0 1.761.459 3.474 1.33 4.986L2 22l5.176-1.357c1.474.805 3.125 1.229 4.817 1.23h.001c5.517 0 10-4.471 10-9.988 0-2.67-1.039-5.18-2.925-7.066C17.18 3.039 14.686 2 12.031 2z" />
+              </svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+          <div class="footer-links">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-links">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <span class="kenya-badge" style="margin-top:24px;display:inline-block">Built for Kenya 🇰🇪</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 EasyBill Limited. All rights reserved.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">LN</a>
+            <a href="#" aria-label="X">X</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254700000000" class="whatsapp-float" aria-label="Chat with us on WhatsApp" target="_blank">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12.031 2c-5.517 0-9.993 4.471-9.993 9.986 0 1.761.459 3.474 1.33 4.986L2 22l5.176-1.357c1.474.805 3.125 1.229 4.817 1.23h.001c5.517 0 10-4.471 10-9.988 0-2.67-1.039-5.18-2.925-7.066C17.18 3.039 14.686 2 12.031 2z" />
+      </svg>
+    </a>
+
+    <!-- Exit Intent Popup -->
+    <div class="exit-popup" id="exit-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+      <div class="popup-card">
+        <button class="popup-close" aria-label="Close popup">&times;</button>
+        <h3 id="popup-title">Before you go...</h3>
+        <p>Start your free 30-day trial today and see how EasyBill can save you hours of work every week.</p>
+        <a href="#" class="btn btn-primary" style="width:100%">Start free trial now</a>
+        <p style="margin-top:16px;font-size:.875rem;color:var(--color-text-secondary)">No credit card required.</p>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // Navigation scroll effect
+      const nav = document.querySelector('.nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile menu toggle
+      const hamburger = document.querySelectorAll('.hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      hamburger.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.contains('active');
+          mobileMenu.classList.toggle('active');
+          btn.setAttribute('aria-expanded', !isOpen);
+        });
+      });
+      // Close mobile menu on link click
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+          const faqItem = button.parentElement;
+          const isOpen = faqItem.classList.contains('active');
+
+          // Close all other items
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+            item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            item.querySelector('.faq-answer').style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            faqItem.classList.add('active');
+            button.setAttribute('aria-expanded', 'true');
+            const answer = faqItem.querySelector('.faq-answer');
+            answer.style.maxHeight = answer.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Pricing Toggle
+      const pricingToggle = document.getElementById('pricing-toggle');
+      const monthlyLabel = document.getElementById('monthly-label');
+      const annualLabel = document.getElementById('annual-label');
+      const priceAmounts = document.querySelectorAll('.price-amount');
+
+      pricingToggle.addEventListener('click', () => {
+        const isAnnual = pricingToggle.classList.toggle('active');
+        pricingToggle.setAttribute('aria-checked', isAnnual);
+        monthlyLabel.classList.toggle('active', !isAnnual);
+        annualLabel.classList.toggle('active', isAnnual);
+
+        priceAmounts.forEach(span => {
+          const parent = span.closest('.price');
+          span.textContent = isAnnual ? parent.dataset.annual : parent.dataset.monthly;
+        });
+      });
+
+      // Exit Intent Popup
+      let popupShown = false;
+      document.addEventListener('mouseleave', (e) => {
+        if (e.clientY < 0 && !popupShown) {
+          document.getElementById('exit-popup').classList.add('active');
+          popupShown = true;
+        }
+      });
+
+      document.querySelector('.popup-close').addEventListener('click', () => {
+        document.getElementById('exit-popup').classList.remove('active');
+      });
+
+      // Smooth scroll for all links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    </script>
+</body>
+
+</html>
